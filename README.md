@@ -1,25 +1,20 @@
-# ComfyUI AdvancedRefluxControl
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="AdvancedRefluxControl · 用蒙版选取参考区域并调节引导权重"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 把参考图的视觉特征加入生成条件。简单模式直接调节图像强度，Redux Advanced 还可用蒙版指定参考区域，调整裁切边距、降采样方式和权重。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["接入参考图与蒙版"] --> B["设置裁切边距"] --> C["调节图像权重"] --> D["输出融合后的条件"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![接入参考图与蒙版 → 设置裁切边距 → 调节图像权重 → 输出融合后的条件](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.4**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-advancedrefluxcontrol-offline@1.0.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-advancedrefluxcontrol-offline@1.0.4 --mode local --no
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -44,17 +39,7 @@ comfy node install comfyui-advancedrefluxcontrol-offline@1.0.4 --mode local --no
 
 工作流标识 `ReduxAdvanced`　·　菜单 `conditioning/style_model`
 
-```mermaid
-flowchart LR
-    N["ReduxAdvanced"]
-    A["conditioning · CONDITIONING<br/>style_model · STYLE_MODEL<br/>clip_vision · CLIP_VISION<br/>image · IMAGE<br/>另有 4 项"] -->|必填| N
-    B["mask · MASK<br/>autocrop_margin · FLOAT"] -->|可选| N
-    N -->|输出| Z["CONDITIONING<br/>IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ReduxAdvanced · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,15 +63,7 @@ flowchart LR
 
 工作流标识 `StyleModelApplySimple`　·　菜单 `conditioning/style_model`
 
-```mermaid
-flowchart LR
-    N["StyleModelApplySimple"]
-    A["conditioning · CONDITIONING<br/>style_model · STYLE_MODEL<br/>clip_vision_output · CLIP_VISION_OUTPUT<br/>image_strength · COMBO"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StyleModelApplySimple · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -95,6 +72,10 @@ flowchart LR
 | 必填 | `clip_vision_output` | `CLIP_VISION_OUTPUT` | — |
 | 必填 | `image_strength` | `COMBO` | 下拉选项 |
 | 输出 1 | `CONDITIONING` | `CONDITIONING` | 条件数据 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
